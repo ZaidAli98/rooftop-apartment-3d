@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شقة الروف المستقلة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f0e9,#15130f);--paper:light-dark(#fbf9f5,#1d1b17);--ink:light-dark(#1e1c19,#eee8de);--muted:light-dark(#6a645b,#a9a196);
+--line:light-dark(#d9d1c4,#3a352d);--olive:#48523e;--olive2:light-dark(#e3e6dc,#2a2f24);--accent:#b8925a;--warn:light-dark(#fff1d6,#3a2f1c);--warnink:light-dark(#6b4a12,#f0d39b);
+--fl-oak:light-dark(#ead9c2,#4a3d2e);--fl-stone:light-dark(#f1ece3,#2a2721);--fl-bath:light-dark(#dcd8d1,#33312d);--wall:light-dark(#2b2925,#d8d0c3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 'IBM Plex Sans Arabic',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.2;margin:0 0 .5em}h1{font-size:clamp(32px,5vw,50px);font-weight:700}h2{font-size:clamp(24px,3vw,34px);font-weight:600}h3{font-size:19px;font-weight:600}
+p{margin:0 0 1em;max-width:70ch}a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{color:var(--accent);font-weight:600;font-size:15px;margin-bottom:6px}
+.scroll{overflow-x:auto}
+nav.scroll{display:flex;gap:6px;padding:10px 20px;background:var(--paper);border-bottom:1px solid var(--line);white-space:nowrap}
+nav a{flex:none;text-decoration:none;font-size:14px;padding:8px 12px;border-radius:99px;border:1px solid var(--line)}
+nav a:hover,nav a:focus-visible{border-color:var(--accent);outline:none}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+html{scroll-padding-top:72px;scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.hero{background:var(--olive);color:#f4efe6;padding:40px 0 0;border:0}
+.hero .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:end}
+.hero p{color:#dfe3d6}.hero img{width:100%;display:block;border-radius:14px 14px 0 0}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0 28px}
+.facts div{background:rgba(255,255,255,.08);border-radius:10px;padding:12px 14px}.facts b{display:block;font-size:26px;font-weight:600;color:#fff}.facts span{font-size:14px;color:#cfd5c4}
+.note{background:var(--warn);color:var(--warnink);border-radius:10px;padding:14px 16px;font-size:15px;margin:0 0 18px}
+.hero .note{margin-bottom:32px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px}
+svg{display:block;width:100%;height:auto}#planSvg svg{max-width:900px;margin:0 auto}
+.plan text,.site text,.section text,.opt text{font-family:'IBM Plex Sans Arabic',sans-serif;fill:var(--ink)}
+.wx{fill:var(--wall)}.wi{fill:var(--wall);opacity:.82}.win{fill:var(--paper);stroke:var(--wall);stroke-width:2}.glass{stroke:#5d8fa3;stroke-width:2}.glassi{stroke:#5d8fa3;stroke-width:3}
+.leaf{stroke:var(--ink);stroke-width:4}.swing{fill:none;stroke:var(--muted);stroke-width:1.5;stroke-dasharray:6 5}
+.fu{fill:light-dark(#fff,#24211c);stroke:var(--muted);stroke-width:1.6}.fd{fill:light-dark(#d9cfbf,#3b352c);stroke:var(--muted);stroke-width:1.2}.fl{fill:none;stroke:var(--muted);stroke-width:1.2}
+.fs{font-size:15px;fill:var(--muted)!important}.rug{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-dasharray:3 6}.pl{fill:#9fae86;stroke:#5f6f4b;stroke-width:1.5}.sh{fill:#cfdde2;opacity:.5;stroke:var(--muted)}
+.rn{font-size:24px;font-weight:600}.ra{font-size:17px;fill:var(--muted)!important}
+.tag text{font-size:14px;font-weight:700;fill:var(--accent)!important}
+.dim{stroke:var(--muted);stroke-width:1.3}.dimt{stroke:var(--ink);stroke-width:2.4}.dt{font-size:17px;fill:var(--muted)!important}
+.stairhint{fill:none;stroke:var(--muted);stroke-width:4;stroke-dasharray:14 10}.stairp{fill:light-dark(#e4ddd1,#2e2a24);stroke:var(--muted);stroke-width:2}.hatch{stroke:var(--muted);stroke-width:1.5;opacity:.6}.edge{stroke:var(--muted);stroke-width:2;stroke-dasharray:10 8}.sec{stroke:var(--accent);stroke-width:2.5;stroke-dasharray:20 8 4 8}.secl{font-size:26px;font-weight:700;fill:var(--accent)!important}.arrow{stroke:var(--accent);stroke-width:5}
+.roof{fill:var(--paper);stroke:var(--wall);stroke-width:8}.half{fill:var(--line);opacity:.5}.apt{fill:var(--olive2);stroke:var(--olive);stroke-width:6}.stair{fill:var(--wall)}.land{fill:var(--accent);opacity:.18}.door{fill:var(--accent)}
+.site .sl{font-size:50px;font-weight:600}.site .ss{font-size:38px;fill:var(--muted)!important}.site .dt{font-size:34px}.site .dim{stroke-width:3}
+.walk{fill:none;stroke:var(--accent);stroke-width:10}.walk2{fill:none;stroke:var(--muted);stroke-width:7;stroke-dasharray:18 12}
+.section .sl{font-size:22px;font-weight:600}.section .ss{font-size:17px;fill:var(--muted)!important}.section .ssl{font-size:16px}.section .dt{font-size:17px}
+.exist{fill:light-dark(#bdb5a8,#4b463d)}.build{fill:light-dark(#d8cdb9,#5c5446)}.slab{fill:light-dark(#9b948a,#6d665c)}.ins{fill:#e7c66b;opacity:.75}.glz{fill:#9fc4d2}.fc{fill:var(--accent)}
+.opt .ol{font-size:46px;font-weight:600}.op{fill:var(--olive2)}.os{fill:light-dark(#f4e6cf,#3d3324)}.ow{fill:light-dark(#d7e6ec,#22343b)}.oc{fill:light-dark(#ece7de,#2b2823)}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.opts .card.pick{border:2px solid var(--accent)}
+.bars{display:grid;gap:6px;margin:10px 0}.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2em;gap:8px;align-items:center;font-size:14px}.bar i{display:block;height:8px;border-radius:9px;background:var(--line)}.bar i b{display:block;height:100%;border-radius:9px;background:var(--olive)}.pick .bar i b{background:var(--accent)}
+ul.pc{padding-inline-start:1.1em;margin:.4em 0;font-size:15px}ul.pc li{margin:.2em 0}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}th{font-weight:600;color:var(--muted);font-size:14px}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.gal figure{margin:0}.gal img{width:100%;display:block;border-radius:12px;aspect-ratio:16/10;object-fit:cover;background:var(--line)}
+.gal figcaption{font-size:15px;color:var(--muted);padding:8px 2px}.gal figcaption b{color:var(--ink);font-weight:600}
+.gal .wide{grid-column:1/-1}
+.viewer{position:relative;background:#cad6dc;border-radius:14px;overflow:hidden;aspect-ratio:16/9;max-height:80vh}
+.viewer canvas{display:block}
+.varbar{background:var(--olive2,#48523e);color:#fff;padding:10px 0}.varbar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.varbar a{color:#fff;text-decoration:none;border:1px solid #fff6;border-radius:999px;padding:6px 14px;font-size:15px}.varbar a[aria-current]{background:#fff;color:#2b2925;font-weight:600}.varbar .cmp{background:#e3c58f;color:#2b2925;border-color:#e3c58f;font-weight:600}
+.vbar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--accent)}button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}button[aria-pressed=true]{background:var(--olive);color:#fff;border-color:var(--olive)}
+.start{position:absolute;inset:0;display:grid;place-items:center;background:rgba(20,18,15,.35)}
+.start button{background:var(--accent);color:#1b150c;border:0;font-weight:600;padding:12px 22px}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.sw div{border-radius:12px;border:1px solid var(--line);overflow:hidden;background:var(--paper)}.sw i{display:block;height:70px}.sw p{font-size:14px;padding:8px 10px;margin:0}.sw b{display:block;font-size:15px}
+.checks td:first-child{width:2em;text-align:center;font-weight:700}.ok{color:#4d7a3a}.wn{color:#a66a12}
+ol.steps li,ul.list li{margin:.35em 0}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--muted);margin-top:10px}.legend span::before{content:'';display:inline-block;width:14px;height:14px;border-radius:3px;margin-inline-end:6px;vertical-align:-2px;background:var(--c)}
+footer{padding:40px 0 60px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:860px){.hero .grid,.two,.opts{grid-template-columns:minmax(0,1fr)}.gal{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted)}.stack td:empty{display:none}}
+.half-line{stroke:#639922;stroke-width:6;stroke-dasharray:22 12}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<section class="hero">
+  <div class="wrap grid">
+    <div>
+      <div class="kicker" style="color:#e3c58f">مقترح معماري · الإصدار 5 · سطح 18 × 12 م</div>
+      <h1>شقة بغرفتي نوم وغرفة ضيوف على نص سطح الدار</h1>
+      <p id="varNote" style="color:#e3c58f;font-weight:600"></p>
+      <p>الشقة على نص السطح (9 × 12 م) بشكل L بسيط: طرف صغير بيطلع 1.5 م قدام الدرج، وفيه غرفة الضيوف. أول ما تدخل في صالون صغير على القد، وباب غرفة الضيوف جنب باب الشقة. غرف النوم ورا بعيد عن الضيوف، والمطبخ جنب الحمام وبابه من الممر.</p>
+      <div class="facts">
+        <div><b id="grossA">90.8 م²</b><span>إجمالي مبني على نص سطح مساحته 108 م²</span></div>
+        <div><b id="netA">77.3 م²</b><span>صافي داخلي قابل للاستعمال</span></div>
+        <div><b id="openA">30.2 م²</b><span>غرفة الضيوف</span></div>
+        <div><b>2.80 م</b><span>ارتفاع السقف الصافي (2.45 بالممر والحمام)</span></div>
+      </div>
+      <div class="note"><b>تنبيه:</b> مقاس السطح <span dir="ltr">18 × 12</span> م حسب كلام صاحب الدار. غرفة الدرج <span dir="ltr">3 × 5</span> م لسا مفترضة، وإذا طلعت أعرض بتضيق غرف النوم. هاد مقترح تصميمي، مش مخطط تنفيذ، وما بيتعتمد قبل القياس الفعلي والكشف الإنشائي.</div>
+    </div>
+    <img src="renders/iso.jpg" alt="منظور ثلاثي الأبعاد من الأعلى للشقة مع توزيع الغرف والأثاث" width="1600" height="1000">
+  </div>
+</section>
+<nav class="scroll" aria-label="أقسام العرض">
+  <a href="#site">1 · الموقع</a><a href="#program">2 · الاحتياجات</a><a href="#options">3 · البدائل</a><a href="#plan">4 · المخطط</a><a href="#renders">5 · الصور</a><a href="#model">6 · النموذج 3D</a><a href="#finishes">الهوية والمواد</a><a href="#eng">هندسياً</a><a href="#review">7 · المراجعة</a><a href="#todo">المطلوب ميدانياً</a>
+</nav>
+
+<section id="site"><div class="wrap two">
+  <div>
+    <div class="kicker">المرحلة الأولى</div>
+    <h2>الدخول من باب الدرج بيحدد شكل الشقة</h2>
+    <p>غرفة الدرج بنص السطح لازقة بالحافة اللي ورا، ومن ورا مسكّرة. بابها بيفتح لقدام على بسطة، ومنها يمين أو شمال. خط النص (الأخضر) بيقطع الدرج، والشقة كلها على الجهة اليمين منه.</p>
+    <ul class="list">
+      <li><b>باب الشقة مش مقابل باب الدرج:</b> الباب على الجدار الجانبي للشقة، بيطلّ على البسطة من الجنب. اللي طالع على الدرج ما بيشوف جوا الشقة، لأنه البابين مش مقابل بعض.</li>
+      <li><b>المساحة الفعلية للبناء:</b> نص السطح <span dir="ltr">9 × 12</span> = 108 م². الدرج والبسطة المشتركة بياخدوا منه شريط عرضه 1.50 م، فبيضل حوالي 95 م² للبناء.</li>
+      <li><b>طرف الـ L:</b> قدام البسطة بترجع الشقة لخط النص، وهون غرفة الضيوف. جدارها اللي بيقابل باب الدرج مسكّر بدون شبابيك.</li>
+      <li><b>الجدران الخارجية فوق حواف السطح</b> (الجسور الطرفية) وفوق خط غرفة الدرج، لأنها غالباً أقوى خطوط بالبلاطة. هاد افتراض لازم يتأكد.</li>
+      <li><b>الجدار الملاصق لغرفة الدرج</b> ما فيه شبابيك. باقي الجدران متاحة للإضاءة والتهوية.</li>
+      <li><b>الشمال غير معروف.</b> التوزيع بيفترض إنه الواجهة الأمامية هي الشارع.</li>
+    </ul>
+  </div>
+  <div class="card" id="siteSvg" aria-label="مخطط السطح"></div>
+</div></section>
+
+<section id="program"><div class="wrap">
+  <div class="kicker">المرحلة الثانية</div>
+  <h2>غرفتين نوم، وغرفة ضيوف، وحمام واحد واسع</h2>
+  <div class="scroll"><table class="stack" id="progT"><thead><tr><th>المطلوب</th><th>الحل</th><th>المساحة</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section id="options"><div class="wrap">
+  <div class="kicker">المرحلة الثالثة</div>
+  <h2>ثلاثة توزيعات، والمعتمد هو A</h2>
+  <p>الفرق بين البدائل هو مكان غرفة الضيوف وحمام الماستر. الخط الأخضر هو نص السطح. الرسمة مدوّرة: يسار = ورا، ويمين = قدام (الشارع)، وغرفة الدرج بالخط المنقط فوق.</p>
+  <div class="opts" id="optsBox"></div>
+</div></section>
+
+<section id="plan"><div class="wrap">
+  <div class="kicker">المرحلة الرابعة</div>
+  <h2>المخطط المعتمد بالأبعاد (متر)</h2>
+  <p>الرسمة مدوّرة عشان تنقرأ بالعرض: <b>يمين الرسمة = قدام (الشارع)</b>، ويسارها = ورا، وفوق = جهة غرفة الدرج. السهم بيوريك طريقك من باب الدرج لباب الشقة: بتطلع لقدام، وبتلف يمين، والباب على جنبك مش بوجهك. سماكة الجدران الخارجية 0.25 م، والداخلية 0.12 م. الأقواس المنقطة بتوضح اتجاه فتح كل باب، والرموز D وW مربوطة بالجدول اللي تحت.</p>
+  <div class="card" id="planSvg"></div>
+  <div class="legend"><span style="--c:var(--fl-stone)">بورسلان بنقشة حجر طبيعي 60×120</span><span style="--c:var(--fl-oak)">باركيه خشب بلوط</span><span style="--c:var(--fl-bath)">بورسلان حمام مقاوم للانزلاق</span><span style="--c:var(--accent)">خط المقطع A-A</span></div>
+  <div class="two" style="margin-top:28px;grid-template-columns:minmax(0,1fr)">
+    <div><h3>جدول المساحات</h3><div class="scroll"><table id="areaT"><thead><tr><th>الفراغ</th><th>العرض × العمق (م)</th><th>المساحة م²</th></tr></thead><tbody></tbody></table></div></div>
+    <div><h3>المقطع A-A</h3><div class="card" id="secSvg"></div><p style="font-size:15px;color:var(--muted);margin-top:10px">مقطع من ورا لقدام عبر غرفة النوم الرئيسية والحمام والمطبخ. السقف المستعار بالممر والحمام على 2.45 م، وبيحمل مجاري التكييف. الغرف والصالون 2.80 م صافي.</p></div>
+  </div>
+  <h3 style="margin-top:28px">جدول الأبواب والشبابيك</h3>
+  <div class="scroll"><table class="stack" id="openT"><thead><tr><th>الرمز</th><th>الوصف</th><th>العرض</th><th>جلسة / ارتفاع</th><th>المواصفة</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section id="renders"><div class="wrap">
+  <div class="kicker">المرحلتان الخامسة والسادسة</div>
+  <h2>الصور من نفس النموذج المرسوم بالأبعاد</h2>
+  <p>كل صورة هون طالعة من النموذج ثلاثي الأبعاد اللي مبني على نفس أرقام المخطط، فالأثاث والشبابيك بأماكنها الحقيقية. الإضاءة شمس عصر وإنارة داخلية دافئة.</p>
+  <div class="gal" id="gal"></div>
+</div></section>
+
+<section id="model"><div class="wrap">
+  <div class="kicker">نموذج تفاعلي</div>
+  <h2>لف حول الشقة وادخل الغرف</h2>
+  <p>اسحب للدوران، وكبّر أو صغّر بعجلة الماوس أو بإصبعين. الأزرار بتنقلك لزوايا محددة.</p>
+  <div class="vbar" id="vbar" role="group" aria-label="زوايا النموذج"></div>
+  <div class="viewer" id="viewer"><div class="start"><button id="startV">شغّل النموذج 3D</button></div></div>
+</div></section>
+
+<section id="finishes"><div class="wrap">
+  <div class="kicker">الهوية والتصميم الداخلي</div>
+  <h2>حجر دافئ، بلوط، وزيتي غامق مع لمسة نحاسية</h2>
+  <p>الأسلوب حديث دافئ: أرضيات فاتحة بنقشة حجر، وجدار تلفزيون من البلوط المضلّع، وخزائن مطبخ سفلية بلون زيتي غامق، وإكسسوارات نحاسية مطفية. الواجهة الخارجية حجر طبيعي، تماشياً مع واجهة المبنى القائم.</p>
+  <div class="sw" id="sw"></div>
+  <div class="two" style="margin-top:24px">
+    <div><h3>الأسقف والإضاءة</h3><ul class="list"><li><b>جبس أبيض مطفي:</b> بالصالون والغرف على 2.80، وسقف مستعار 2.45 بالممر والحمام.</li><li><b>بالصالون:</b> شريط LED مخفي فوق جدار التلفزيون، وسبوتات مدفونة.</li><li><b>بالمطبخ:</b> ثريا نحاسية معلقة فوق الطاولة.</li><li><b>الإنارة كلها دافئة:</b> 2700–3000K.</li></ul></div>
+    <div><h3>المطبخ والحمام</h3><ul class="list"><li><b>المطبخ مع طاولة طعام:</b> نفس التصميم السابق: بالزاوية الأمامية الشرقية جنب الحمام، وبابه من الممر مش من الصالون. الغاز مع الشفاط على الجدار المشترك مع الحمام، والمجلى تحت الشباك الشرقي، والثلاجة وعمود الفرن جنب الباب، وطاولة لأربعة قدام الشباك الأمامي.</li><li><b>الحمام:</b> واحد وواسع، <span dir="ltr">2.21 × 3.15</span> م: دوش بدون حوض <span dir="ltr">1.10 × 1.80</span> خلف زجاج ثابت، ومرحاض معلق، ومغسلة خشب معلقة مع مرآة مضاءة، وشباك مصنفر.</li></ul></div>
+  </div>
+</div></section>
+
+<section id="eng"><div class="wrap">
+  <div class="kicker">الجانب الهندسي</div>
+  <h2>ما في بناء قبل ما يثبت إنه المبنى بيتحمل</h2>
+  <div class="note">قدرة البلاطة والأعمدة والأساسات على تحمل طابق إضافي <b>غير معروفة</b>. كل الحلول الإنشائية هون اتجاهات تصميم، مش قرارات تنفيذ. القرار للمهندس الإنشائي بعد الكشف والفحص، وبعد الحصول على رخصة البلدية.</div>
+  <div class="two">
+    <div>
+      <h3>الإنشاء</h3>
+      <ul class="list">
+        <li><b>الأفضلية لإنشاء خفيف:</b> هيكل حديد أو أعمدة خرسانية ممتدة (إذا المبنى مصمم لهيك)، مع جدران خارجية بلوك خفيف معزول (AAC) بدل البلوك الإسمنتي. الجدران الداخلية بلوك خفيف 10 سم أو جبس مقاوم للرطوبة.</li>
+        <li><b>محاذاة الأحمال:</b> الجدران الشرقية والأمامية والخلفية فوق حواف السطح. <b>الجدار الغربي وطرف الـ L بييجوا بنص السطح</b>، فلازم يكون فوق جسر قائم أو يكون خفيف (حديد أو ألواح).</li>
+        <li><b>سقف الشقة:</b> خرسانة إذا سمح التحمل، أو بلاطة خفيفة (حديد + صاج مركب، أو ألواح معزولة). الخيار بيتحدد حسب الأحمال، وحسب خزانات المي والسخان الشمسي فوقه.</li>
+        <li><b>دار طابق واحد:</b> كتير من الدور عندنا بتنبنى وفيها أشاير (حديد بارز) لطابق ثاني. إذا موجودة، هاد مؤشر منيح بس مش كافي. المطلوب: المخططات الأصلية، وفحص قوة الخرسانة، وفحص الأساسات.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>العزل، والتمديدات، والتهوية</h3>
+      <ul class="list">
+        <li><b>العزل المائي:</b> طبقة عزل جديدة فوق البلاطة القائمة تحت أرضية الشقة، وطبقة عزل مائي فوق سقف الشقة بميول 1.5% لمصارف المطر. ومصارف السطح الحالية لازم تضل شغالة أو تنقل.</li>
+        <li><b>العزل الحراري:</b> 5–7 سم XPS فوق سقف الشقة، وجدران خارجية معزولة، وشبابيك ألمنيوم بقاطع حراري وزجاج مزدوج Low-E.</li>
+        <li><b>الصرف:</b> الحمام والمطبخ لازقين ببعض على الجهة الشرقية، فبيكفي خط صرف رأسي واحد على الواجهة الشرقية (مخفي بكسوة)، بدل ما نخرق سقف الدار تحت.</li>
+        <li><b>التهوية والضو:</b> كل الغرف إلها شباك خارجي. أضعف نقطة هي الصالون الصغير: شباك علوي واحد جنب الباب، وبيساعده باب غرفة الضيوف الزجاج المصنفر. بالحمام شباك مع مروحة شفط، والشفاطات بتطلع مباشرة لفوق سطح الشقة.</li>
+        <li><b>التكييف:</b> سبليت مخفي بسقف الممر المستعار بيوزع على كل الغرف، والوحدات الخارجية على سطح الشقة.</li>
+        <li><b>المي السخنة:</b> سخان شمسي على سطح الشقة، مع خزانات خاصة بالشقة يحدد المهندس الإنشائي مكانها.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section id="review"><div class="wrap">
+  <div class="kicker">المرحلة السابعة</div>
+  <h2>مراجعة التعارضات: نقطتين بدهم انتباه</h2>
+  <div class="scroll"><table class="stack checks" id="chkT"><thead><tr><th>الحالة</th><th>البند</th><th>القياس</th><th>المرجع / الحل</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section id="todo"><div class="wrap two">
+  <div>
+    <div class="kicker">قبل التثبيت</div>
+    <h2>المطلوب قياسه وفحصه بالموقع</h2>
+    <ol class="steps">
+      <li><b>السطح:</b> تأكيد الـ <span dir="ltr">18 × 12</span> م من الحافة للحافة، مع سماكة السور.</li>
+      <li><b>غرفة الدرج:</b> طولها وعرضها، وقديش بعيدة عن الحافة اليمين.</li>
+      <li><b>باب الدرج:</b> عرضه ومكانه.</li>
+      <li><b>السور:</b> ارتفاعه وسماكته.</li>
+      <li><b>الأعمدة:</b> في حديد بارز (أشاير) فوق السطح؟ وين؟</li>
+      <li><b>الموجود على السطح:</b> مصارف المطر، وخزانات المي، والسخان.</li>
+      <li><b>الاتجاهات:</b> الشمس من وين بتطلع؟ وأي جهة على الشارع؟</li>
+      <li><b>تحت:</b> وين الحمامات والمطبخ بالدار؟</li>
+      <li><b>صور:</b> السطح من كل زاوية، وباب الدرج.</li>
+    </ol>
+  </div>
+  <div>
+    <div class="kicker">الافتراضات الحالية</div>
+    <h2>اللي افترضناه مؤقتاً</h2>
+    <ul class="list">
+      <li><b>السطح:</b> <span dir="ltr">18 × 12</span> م حسب صاحب الدار (18 من اليمين للشمال)، ومقسوم بالنص.</li>
+      <li><b>غرفة الدرج:</b> <span dir="ltr">3 × 5</span> م على خط النص، لازقة بالحافة اللي ورا. بابها 1.00 م لقدام. <b>هاد أهم افتراض لسا ما تأكد.</b></li>
+      <li><b>الدار:</b> طابق واحد، وواجهة حجر.</li>
+      <li><b>الواجهات:</b> الأمامية والشرقية والخلفية مسموح فيها شبابيك.</li>
+      <li><b>السكان:</b> أسرة صغيرة؛ غرفة رئيسية، وغرفة أولاد، وغرفة ضيوف مستقلة.</li>
+      <li><b>الارتفاع:</b> سقف صافي 2.80 م. هاد بيتعدل حسب أنظمة البلدية والارتفاع المسموح.</li>
+    </ul>
+    <p class="note" style="margin-top:14px">لما توصل باقي القياسات، بيتعدل النموذج ويطلع إصدار جديد. المخطط والصور والجداول كلها طالعة من ملف بيانات واحد، فكلها بتتحدث مع بعض.</p>
+  </div>
+</div></section>
+<footer><div class="wrap">الإصدار 5 · مقترح تصميمي، مقاس الدرج فيه مفترض · ما بيغني عن مخططات مكتب هندسي مرخّص ولا عن رخصة البلدية.</div></footer>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.163.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.163.0/examples/jsm/"}}</script>
+<script>window.loadDesign = () => (window.__d ||= Promise.all([import('./js/data.js'), import('./js/plan.js')]).then(([data, plan]) => ({ data, plan, scene: () => import('./js/scene.js') })));</script>
+<script type="module">
+const D = await loadDesign('b');
+const { ROOMS, OPENINGS, WALLS, area, gross, VARIANT } = D.data;
+const { planSVG, siteSVG, sectionSVG, optionSVG } = D.plan;
+const B = VARIANT === 'b';
+
+{
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  $('varNote').textContent = B ? 'النسخة B: غرف النوم نفس الحجم، والصالون مفتوح على الممر بدون حيطان.' : 'النسخة A: غرف النوم نفس الحجم، والصالون مفصول عن الممر بحيط التلفزيون.';
+  $('siteSvg').innerHTML = siteSVG();
+  $('planSvg').innerHTML = planSVG();
+  $('secSvg').innerHTML = sectionSVG();
+
+  // areas
+  const tot = ROOMS.reduce((s, r) => s + area(r), 0);
+  const G0 = gross();
+  $('netA').textContent = tot.toFixed(1) + ' م²';
+  $('grossA').textContent = G0.toFixed(1) + ' م²';
+  $('openA').textContent = area(ROOMS.find(r => r.id === 'salon')).toFixed(1) + ' م²';
+  const dimsOf = r => r.rects.length === 1 ? '<span dir="ltr">' + (r.rects[0][2] - r.rects[0][0]).toFixed(2) + ' × ' + (r.rects[0][3] - r.rects[0][1]).toFixed(2) + '</span>' : 'شكل مركّب';
+  $('areaT').tBodies[0].innerHTML = ROOMS.map(r => `<tr><td>${esc(r.name)}${r.zone ? ' <span style="color:var(--muted);font-size:13px">(ضمن الفراغ المفتوح)</span>' : ''}</td><td class="n">${dimsOf(r)}</td><td class="n">${area(r).toFixed(2)}</td></tr>`).join('')
+    + `<tr class="tot"><td>المجموع الصافي</td><td></td><td class="n">${tot.toFixed(2)}</td></tr>`
+    + `<tr><td>الجدران والإنشاء</td><td></td><td class="n">${(G0 - tot).toFixed(2)}</td></tr>`
+    + `<tr class="tot"><td>الإجمالي المبني</td><td class="n">شكل L</td><td class="n">${G0.toFixed(2)}</td></tr>`;
+
+  // openings schedule
+  $('openT').tBodies[0].innerHTML = OPENINGS.map(o => `<tr><td><b>${o.id}</b></td><td>${esc(o.name)}</td><td class="n">${(o.a1 - o.a0).toFixed(2)}</td><td class="n">${o.type === 'door' ? 'ارتفاع ' + o.head.toFixed(2) : o.sill.toFixed(2) + ' → ' + o.head.toFixed(2)}</td><td>${esc(o.spec)}</td></tr>`).join('');
+
+  // program
+  const A = id => area(ROOMS.find(r => r.id === id)).toFixed(1);
+  const prog = [
+    B ? ['صالون مفتوح على الممر', 'ما في حيطان بين الصالون والممر: الكنبة قدام، والتلفزيون على حيط غرف النوم، والممر بيصير جزء من الصالون', A('living')]
+      : ['مدخل وصالون صغير', 'أول ما تدخل: كنبة ثلاثية على القد، وتلفزيون 43 بوصة قدامها. وحيط التلفزيون بيخبي ممر غرف النوم', A('living')],
+    ['غرفة ضيوف', 'طرف الـ L على الشارع: كنب على 3 جهات، وشباك 2.50 م، وبابها جنب باب الشقة', A('salon')],
+    ['مطبخ', 'نفس التصميم السابق: 3.33 × 3.36 م مع طاولة لأربعة، جنب الحمام، بابه من الممر، وإله شباكين', A('kitchen')],
+    ['غرفة نوم رئيسية', 'نفس حجم الغرفة الثانية بالزبط (3.44 × 4.75). سرير 1.60 بالنص، والخزانة 2.35 م على حيط الممر، وشباكين', A('master')],
+    ['غرفة نوم ثانية', 'نفس حجم الرئيسية بالزبط (3.44 × 4.75). سرير 1.40، ومكتب تحت الشباك، وخزانة 1.90 م', A('guest')],
+    ['حمام واحد', 'دوش 1.10 × 1.80، ومرحاض معلق، ومغسلة 1.00 م، وشباك', A('bath')],
+    B ? ['ممر', 'شريط 1.12 م قدام غرف النوم بسقف أوطى، مفتوح على الصالون بدون حيطان', A('hall')] : ['ممر', 'بعرض 1.12 م بيخدم الغرفتين، وبيكمل بعرض 1.00 م للحمام والمطبخ', A('hall')],
+    ['غسيل وخزائن ممر', 'انشالوا حسب الطلب. خزائن الملابس جوا غرف النوم ضلت', '—']
+  ];
+  $('progT').tBodies[0].innerHTML = prog.map(p => `<tr><td><b>${esc(p[0])}</b></td><td>${esc(p[1])}</td><td class="n">${esc(p[2])}${/^\d/.test(p[2]) ? ' م²' : ''}</td></tr>`).join('');
+
+  // options
+  const crit = ['الخصوصية', 'الإضاءة', 'الحركة', 'التمديدات', 'مساحة الصالون'];
+  const opts = [
+    ['A', 'الشقة كلها على نص السطح', true, [5, 3, 5, 5, 2], ['ما بتطلع عن خط النص', 'الضيف بيدخل على غرفته بدون ما يمر على غرف النوم', 'الحمام والمطبخ على خط صرف واحد'], ['الصالون صغير وضوّه قليل']],
+    ['B', 'غرفة الضيوف بتطلع عن خط النص', false, [3, 5, 4, 5, 4], ['الصالون أوسع وإله شباك على الشارع'], ['بتاخد 2.25 م من النص الثاني', 'بناء أكتر وكلفة أعلى']],
+    ['C', 'زي A مع حمام ماستر', false, [5, 3, 4, 4, 2], ['حمام خاص جوا الرئيسية'], ['الرئيسية بتصغر لحوالي 15 م²', 'تمديدات أكتر']]
+  ];
+  $('optsBox').innerHTML = opts.map(([k, t, pick, sc, pro, con]) => `<div class="card${pick ? ' pick' : ''}"><h3>البديل ${k}${pick ? ' · المختار' : ''}</h3><p style="font-size:15px;color:var(--muted);margin-bottom:8px">${t}</p>${optionSVG(k)}<div class="bars">${crit.map((c, i) => `<div class="bar"><span>${c}</span><i><b style="width:${sc[i] * 20}%"></b></i><span>${sc[i]}/5</span></div>`).join('')}</div><ul class="pc">${pro.map(x => `<li>+ ${x}</li>`).join('')}${con.map(x => `<li style="color:var(--muted)">− ${x}</li>`).join('')}</ul></div>`).join('');
+
+  // gallery
+  const G = [['salon', 'غرفة الضيوف', 'طرف الـ L على الشارع: كنب على 3 جهات حوالين طاولة، وشباك 2.50 م على الواجهة الأمامية.'],
+    ['living', 'الصالون الصغير', 'أول ما تدخل من باب الشقة: كنبة على القد قدام التلفزيون. الباب الزجاج المصنفر هو باب غرفة الضيوف.'],
+    ['kitchen', 'المطبخ', 'نفس التصميم السابق: المجلى تحت الشباك الشرقي، وطاولة لأربعة قدام الشباك الأمامي.'],
+    ['master', 'غرفة النوم الرئيسية', 'صارت بنفس حجم الغرفة الثانية: السرير بالنص، والخزانة على حيط الممر. (الصورة من التصميم السابق)'],
+    ['guest', 'غرفة النوم الثانية', 'صارت أوسع وبنفس حجم الرئيسية. (الصورة من التصميم السابق)'],
+    ['bath', 'الحمام', 'حمام واحد واسع: دوش بدون حوض، ومرحاض معلق، ومغسلة خشب مع مرآة.'],
+    ['entry', 'الدخول من باب السطح', 'باب الدرج على الشمال، وباب الشقة على جدارها الجانبي تحت المظلة. البابين مش مقابل بعض.'],
+    ['aerial', 'الدار من برا', 'الدار طابق واحد، والشقة على نص السطح بشكل L بسيط حوالين غرفة الدرج، والنص الثاني فاضي.']];
+  $('gal').innerHTML = G.map(([k, t, d], i) => `<figure class="${i === 0 ? 'wide' : ''}"><img loading="lazy" src="renders/${k}.jpg" alt="${t}" width="1600" height="1000"><figcaption><b>${t}.</b> ${d}</figcaption></figure>`).join('');
+
+  // swatches
+  const sw = [['#ddd4c6', 'أرضيات المعيشة', 'بورسلان بنقشة ترافرتين 60×120 مطفي'], ['#b48a5f', 'أرضيات الغرف', 'باركيه بلوط طبيعي'], ['#f0ece5', 'الجدران', 'دهان أبيض دافئ مطفي'], ['#9aa48d', 'جدار مميز', 'زيتي فاتح خلف سرير الرئيسية'],
+    ['#48523e', 'خزائن المطبخ', 'زيتي غامق مطفي'], ['#eeebe5', 'أسطح العمل', 'كوارتز أبيض'], ['#b8925a', 'الإكسسوارات', 'نحاسي مطفي'], ['#cdbfa9', 'جدران الحمام', 'بورسلان حجري 60×120'], ['#2f2f2d', 'الشبابيك', 'ألمنيوم رمادي غامق بقاطع حراري'], ['#e2d5ba', 'الواجهة', 'حجر طبيعي معدّل (مثل المبنى القائم)']];
+  $('sw').innerHTML = sw.map(([c, t, d]) => `<div><i style="background:${c}"></i><p><b>${t}</b>${d}</p></div>`).join('');
+
+  // checks
+  const ck = [['ok', 'الشقة ما بتطلع عن خط النص', 'نعم', 'جدار غرفة الضيوف الغربي على الخط بالزبط'],
+    ['ok', 'ممر غرف النوم', '1.12 م', 'الحد الأدنى المعتاد 0.90 م'],
+    ['ok', 'غرف النوم', '3.44 × 4.75 م', 'الغرفتين نفس الحجم بالزبط، 16.3 م² لكل وحدة'],
+    ['ok', 'قدام خزانة الغرفة الرئيسية', '2.06 م', 'لحد السرير؛ المعتاد 0.90 م للأبواب المفصلية'],
+    ['ok', 'بين سرير الغرفة الثانية والحيط', '1.47 م', 'السرير مش مقابل الخزانة، فأبوابها بتفتح عادي'],
+    B ? ['wn', 'بين الكنبة والتلفزيون', '2.33 م', 'مسافة مشاهدة منيحة، بس اللي رايح لغرف النوم بيمر قدام التلفزيون'] : ['ok', 'بين الكنبة وخزانة التلفزيون', '1.09 م', 'بتمر براحة، بس ما في مكان لطاولة قهوة'],
+    ['wn', 'ضو الصالون الصغير', 'شباك علوي 0.70 م', 'غرفة الضيوف أخدت الواجهة. الحل: باب زجاج مصنفر بيناتهم وإنارة منيحة'],
+    ['ok', 'ممر العمل بالمطبخ', '1.44 م', 'من الغاز لكراسي الطاولة'],
+    ['ok', 'قدام المرحاض', '0.65 م', 'الحد الأدنى 0.60 م'],
+    ['ok', 'باب الشقة مش مقابل باب الدرج', 'نعم', 'الباب على الجدار الجانبي، والبسطة بتضل مشتركة'],
+    ['wn', 'مقاس غرفة الدرج', '3 × 5 م مفترض', 'كل 10 سم زيادة بعرض الدرج من جهتنا بتضيّق غرف النوم 10 سم'],
+    ['ok', 'الصرف', 'خط واحد', 'الحمام والمطبخ لازقين ببعض']];
+  $('chkT').tBodies[0].innerHTML = ck.map(([s, a, b, c]) => `<tr><td class="${s}">${s === 'ok' ? '✓' : '!'}</td><td>${a}</td><td class="n">${b}</td><td>${c}</td></tr>`).join('');
+
+  // 3D viewer (loads on demand)
+  const VIEWS_AR = [['iso', 'منظور علوي'], ['salon', 'غرفة الضيوف'], ['living', 'الصالون'], ['kitchen', 'المطبخ'], ['master', 'النوم الرئيسية'], ['guest', 'النوم 2'], ['bath', 'الحمام'], ['entry', 'من السطح'], ['aerial', 'الدار'], ['labels', 'أسماء الغرف']];
+  $('vbar').innerHTML = VIEWS_AR.map(([k, t]) => `<button data-v="${k}" aria-pressed="${k === 'iso' || k === 'labels'}" disabled>${t}</button>`).join('');
+  let V = null, labels = true;
+  $('startV').addEventListener('click', async () => {
+    $('startV').textContent = 'جاري التحميل…';
+    try {
+      const { createViewer } = await D.scene();
+      const box = $('viewer'); box.querySelector('.start').remove();
+      V = createViewer(box, { ao: innerWidth > 700, style: 'v2' });
+      new ResizeObserver(() => V.resize()).observe(box);
+      const loop = () => { V.render(); requestAnimationFrame(loop); }; loop();
+      $('vbar').querySelectorAll('button').forEach(b => b.disabled = false);
+    } catch (e) { $('startV').textContent = 'تعذّر تشغيل النموذج على هذا الجهاز'; }
+  });
+  $('vbar').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || !V) return;
+    const k = b.dataset.v;
+    if (k === 'labels') { labels = !labels; V.setLabels(labels); b.setAttribute('aria-pressed', labels); return; }
+    V.setView(k);
+    $('vbar').querySelectorAll('button[data-v]:not([data-v=labels])').forEach(x => x.setAttribute('aria-pressed', x === b));
+  });
+}
+</script>
+</body>
+</html>
