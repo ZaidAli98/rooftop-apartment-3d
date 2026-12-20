@@ -62,6 +62,12 @@ td.n{font-variant-numeric:tabular-nums;white-space:nowrap}tr.tot td{font-weight:
 .gal .wide{grid-column:1/-1}
 .viewer{position:relative;background:#cad6dc;border-radius:14px;overflow:hidden;aspect-ratio:16/9;max-height:80vh}
 .viewer canvas{display:block}
+.stage.full{position:fixed;inset:0;z-index:1000;background:#14120f;display:flex;flex-direction:column}
+.stage.full .vbar{flex-wrap:nowrap;overflow-x:auto;margin:0;padding:8px max(8px,env(safe-area-inset-right)) 8px max(8px,env(safe-area-inset-left));padding-top:max(8px,env(safe-area-inset-top))}
+.stage.full .vbar button{flex:none}.stage.full #fsB{order:-1;margin:0}
+.stage.full .viewer{flex:1;aspect-ratio:auto;max-height:none;border-radius:0}
+html.noscroll,html.noscroll body{overflow:hidden}
+#fsB{margin-inline-start:auto;background:var(--accent);color:#1b150c;border-color:var(--accent);font-weight:600}
 .varbar{background:var(--olive2,#48523e);color:#fff;padding:10px 0}.varbar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.varbar a{color:#fff;text-decoration:none;border:1px solid #fff6;border-radius:999px;padding:6px 14px;font-size:15px}.varbar a[aria-current]{background:#fff;color:#2b2925;font-weight:600}.varbar .cmp{background:#e3c58f;color:#2b2925;border-color:#e3c58f;font-weight:600}
 .vbar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 button{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
@@ -158,8 +164,10 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:14px;border-top:1px soli
   <div class="kicker">نموذج تفاعلي</div>
   <h2>لف حول الشقة وادخل الغرف</h2>
   <p>اسحب للدوران، وكبّر أو صغّر بعجلة الماوس أو بإصبعين. الأزرار بتنقلك لزوايا محددة.</p>
+  <div class="stage" id="stage">
   <div class="vbar" id="vbar" role="group" aria-label="زوايا النموذج"></div>
   <div class="viewer" id="viewer"><div class="start"><button id="startV">شغّل النموذج 3D</button></div></div>
+  </div>
 </div></section>
 
 <section id="finishes"><div class="wrap">
@@ -327,8 +335,18 @@ const B = VARIANT === 'b';
 
   // 3D viewer (loads on demand)
   const VIEWS_AR = [['iso', 'منظور علوي'], ['salon', 'غرفة الضيوف'], ['living', 'الصالون'], ['kitchen', 'المطبخ'], ['master', 'النوم الرئيسية'], ['guest', 'النوم 2'], ['bath', 'الحمام'], ['entry', 'من السطح'], ['aerial', 'الدار'], ['labels', 'أسماء الغرف']];
-  $('vbar').innerHTML = VIEWS_AR.map(([k, t]) => `<button data-v="${k}" aria-pressed="${k === 'iso' || k === 'labels'}" disabled>${t}</button>`).join('');
+  $('vbar').innerHTML = VIEWS_AR.map(([k, t]) => `<button data-v="${k}" aria-pressed="${k === 'iso' || k === 'labels'}" disabled>${t}</button>`).join('') + '<button id="fsB" aria-pressed="false">كبّر على قد الشاشة</button>';
   let V = null, labels = true;
+  const stage = $('stage'), fsB = $('fsB');
+  const setFull = on => {
+    stage.classList.toggle('full', on); document.documentElement.classList.toggle('noscroll', on);
+    fsB.textContent = on ? 'صغّر ✕' : 'كبّر على قد الشاشة'; fsB.setAttribute('aria-pressed', on);
+    if (on && stage.requestFullscreen && !document.fullscreenElement) stage.requestFullscreen().catch(() => {});
+    if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  };
+  fsB.addEventListener('click', () => setFull(!stage.classList.contains('full')));
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && stage.classList.contains('full')) setFull(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && stage.classList.contains('full')) setFull(false); });
   $('startV').addEventListener('click', async () => {
     $('startV').textContent = 'جاري التحميل…';
     try {
@@ -342,7 +360,7 @@ const B = VARIANT === 'b';
   });
   $('vbar').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b || !V) return;
-    const k = b.dataset.v;
+    const k = b.dataset.v; if (!k) return;
     if (k === 'labels') { labels = !labels; V.setLabels(labels); b.setAttribute('aria-pressed', labels); return; }
     V.setView(k);
     $('vbar').querySelectorAll('button[data-v]:not([data-v=labels])').forEach(x => x.setAttribute('aria-pressed', x === b));
